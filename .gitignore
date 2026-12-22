@@ -1,0 +1,16 @@
+.godot/
+*.uid
+
+# Builds are published as Releases, never committed
+build/
+*.apk
+*.aab
+*.idsig
+
+# Signing keys and passwords stay out of the repo, always
+*.keystore
+*.jks
+*.p12
+*.pem
+Keys/
+README-KEEP-SAFE.txt

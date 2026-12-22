@@ -1,0 +1,6 @@
+// node dec.mjs in.glb out.json : unpacks a meshopt-packed clip to {bone:{rotation:{t,v},translation:{t,v}}}
+import fs from 'fs'; import {MeshoptDecoder as D} from 'meshoptimizer'; await D.ready;
+const b=fs.readFileSync(process.argv[2]), jl=b.readUInt32LE(12), g=JSON.parse(b.subarray(20,20+jl)), bin=b.subarray(20+jl+8);
+const vs=g.bufferViews.map(v=>{const e=v.extensions?.EXT_meshopt_compression; if(!e) return bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength); const o=new Uint8Array(e.count*e.byteStride); D.decodeGltfBuffer(o,e.count,e.byteStride,bin.subarray(e.byteOffset||0,(e.byteOffset||0)+e.byteLength),e.mode,e.filter); return o});
+const N={SCALAR:1,VEC3:3,VEC4:4}; const rd=i=>{const a=g.accessors[i],v=vs[a.bufferView],o=v.byteOffset+(a.byteOffset||0),n=a.count*N[a.type],c=v.buffer.slice(o,o+n*(a.componentType==5126?4:2)); return a.componentType==5126?[...new Float32Array(c)]:[...new Int16Array(c)].map(x=>Math.max(-1,x/32767))};
+const A=g.animations[0], out={}; for(const c of A.channels){const s=A.samplers[c.sampler],n=g.nodes[c.target.node].name; (out[n]??={})[c.target.path]={t:rd(s.input),v:rd(s.output),i:s.interpolation}} fs.writeFileSync(process.argv[3],JSON.stringify(out));
