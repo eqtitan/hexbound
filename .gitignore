@@ -1,7 +1,7 @@
 .godot/
 *.uid
 
-# Builds are published as Releases, never committed
+# Builds are kept on the `builds` branch, never here
 build/
 *.apk
 *.aab

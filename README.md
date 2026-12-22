@@ -5,8 +5,9 @@ Art direction: **Neon Arcane** (scanned materials, glowing runes, deep violet ni
 
 ## Get the newest version on a phone
 
-Open https://github.com/eqtitan/hexbound/releases/latest on the phone, signed in
-to GitHub, and tap the `.apk` file under Assets. Every version is signed with the
+Open https://github.com/eqtitan/hexbound/raw/builds/Hexbound.apk on the phone,
+signed in to GitHub. The link always gives the newest test build, which lives on
+the `builds` branch (GitHub refuses files over 100 MB). Every version is signed with the
 same test key, so it installs over the old one and keeps the save. That key and
 the Play Store key are never stored in this repo.
 
