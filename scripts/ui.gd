@@ -265,7 +265,7 @@ static func slider(text: String, min_v: float, max_v: float, step: float, value:
 	s.max_value = max_v
 	s.step = step
 	s.value = value
-	s.custom_minimum_size = Vector2(340, 44)
+	s.custom_minimum_size = Vector2(340, 48)
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var track := box("bar_frame", 14, 0).duplicate()
 	track.content_margin_top = 9
@@ -288,7 +288,22 @@ static func slider(text: String, min_v: float, max_v: float, step: float, value:
 	s.value_changed.connect(func(v):
 		show.call(v)
 		on_change.call(v))
+	s.gui_input.connect(_slide_by_finger.bind(s))
 	return row
+
+
+## Godot's own slider only follows a mouse, and the game keeps fingers and mouse apart
+## (emulate_mouse_from_touch is off), so fingers are handled here.
+static func _slide_by_finger(event: InputEvent, s: HSlider) -> void:
+	var touch := event as InputEventScreenTouch
+	if touch == null and not event is InputEventScreenDrag:
+		return
+	if touch and not touch.pressed:
+		Sfx.play("click", 0.0) # lets the new volume be heard
+	else:
+		var knob := float(s.get_theme_icon("grabber").get_width())
+		s.ratio = clampf((event.position.x - knob * 0.5) / maxf(s.size.x - knob, 1.0), 0.0, 1.0)
+	s.accept_event()
 
 
 ## Row of toggle buttons where one is picked (e.g. Low / Medium / High).

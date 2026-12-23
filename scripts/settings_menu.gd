@@ -39,7 +39,10 @@ func _ready() -> void:
 	general.add_child(UI.slider("Button size", 0.8, 1.3, 0.05, s["button_scale"],
 			func(v): GameState.set_setting("button_scale", v)))
 	general.add_child(UI.choice("Vibration", ["Off", "On"], 1 if s.get("vibration", true) else 0,
-			func(i): GameState.set_setting("vibration", i == 1)))
+			func(i):
+				GameState.set_setting("vibration", i == 1)
+				if i == 1:
+					Input.vibrate_handheld(80)))
 	general.add_child(UI.choice("Graphics", ["Low", "Medium", "High"], int(s["quality"]),
 			func(i): GameState.set_setting("quality", i)))
 	var credit := UI.label("Witch based on \"Sintel\" by Blender Studio (sintel.org), CC BY, modified. Sounds include \"Oculus Audio Pack 01\" by Oculus VR, LLC, CC BY 4.0, mixed. Faces: MakeHuman. Surface scans: Poly Haven and ambientCG. Motion: Mesh2Motion.", 12, UI.COL_DIM)

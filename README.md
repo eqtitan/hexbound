@@ -197,3 +197,12 @@ and turn on *Emulate Touch From Mouse* under Input Devices > Pointing.
 - Talking cuts to a close-up of the villager
 - Every menu and the HUD redrawn: ui.gd and ornate_bar.gd, pictures in ui/,
   painted by tools/ui_art, gear icons rendered by tools/render_icons.gd
+
+## v0.9.1: sliders follow fingers
+
+- Every slider in Settings (volumes, button size, camera distance, drag speed)
+  ignored touch, because Godot's slider only follows a mouse and the game keeps
+  the two apart. `UI.slider` now handles fingers itself. New sliders must be
+  made with it
+- `tests/touch_settings.gd` works every setting by touch (needs a window, see
+  the top of the file)
