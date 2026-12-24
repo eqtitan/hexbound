@@ -2,7 +2,7 @@
 
 Witches. Warlocks. One very bad night. A 3D action game for Android phones.
 
-[![Download Hexbound for Android](docs/download-button.svg)](https://github.com/eqtitan/hexbound/raw/builds/Hexbound.apk)
+[![Download Hexbound for Android](docs/download-button.svg)](https://github.com/eqtitan/hexbound/raw/download/Hexbound.apk)
 
 ![The Hexbound title screen: a witch with a crystal staff, and the Hollow Warlock behind her](docs/title.jpg)
 
