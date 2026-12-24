@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="96" viewBox="0 0 460 96" role="img" aria-label="Download Hexbound for Android">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a35c8"/><stop offset="1" stop-color="#5a1585"/></linearGradient></defs>
+  <rect x="3" y="3" width="454" height="90" rx="20" fill="url(#g)" stroke="#f0c878" stroke-width="4"/>
+  <path d="M54 26v28M40 42l14 14 14-14M36 70h36" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="46" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Download Hexbound</text>
+  <text x="96" y="74" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#f3e3ff">for Android phones (86 MB)</text>
+</svg>
