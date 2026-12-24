@@ -1,15 +1,39 @@
-# Hexbound (working title)
+# Hexbound
 
-A 3D action RPG about witches and warlocks for Android, built in **Godot 4.8**.
-Art direction: **Neon Arcane** (scanned materials, glowing runes, deep violet night).
+Witches. Warlocks. One very bad night. A 3D action game for Android phones.
 
-## Get the newest version on a phone
+[![Download Hexbound for Android](docs/download-button.svg)](https://github.com/eqtitan/hexbound/raw/builds/Hexbound.apk)
 
-Open https://github.com/eqtitan/hexbound/raw/builds/Hexbound.apk on the phone,
-signed in to GitHub. The link always gives the newest test build, which lives on
-the `builds` branch (GitHub refuses files over 100 MB). Every version is signed with the
-same test key, so it installs over the old one and keeps the save. That key and
-the Play Store key are never stored in this repo.
+![The Hexbound title screen: a witch with a crystal staff, and the Hollow Warlock behind her](docs/title.jpg)
+
+## How to install
+
+1. Open this page **on your Android phone** and tap the button above.
+2. When the download finishes, tap **Hexbound.apk** in the notification, or find
+   it in your Downloads folder.
+3. If Android says your browser isn't allowed to install apps, tap **Settings**,
+   turn on **Allow from this source**, and go back.
+4. Tap **Install**, then **Open**.
+
+Android may warn you because the game doesn't come from the Play Store. Only
+install it if you downloaded it from this page.
+
+**To update**, tap the button again and install the new version over the old one.
+Don't uninstall first, because that erases your saved game.
+
+**You need** a 64-bit phone with Android 7 or newer and about 200 MB free. A
+recent phone is best. It doesn't run on iPhones.
+
+This is an early test version, so expect rough edges.
+
+The people whose work is in the game are thanked in [CREDITS.md](CREDITS.md).
+
+---
+
+# About the code
+
+Built in **Godot 4.8**. Art direction: **Neon Arcane** (scanned materials, glowing
+runes, deep violet night). Signing keys are never stored in this repo.
 
 ## Step 1: the 1-hour build (playable sandbox)
 
